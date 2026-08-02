@@ -1,0 +1,81 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// enum บังคับให้เป็นค่าที่กำหนดไว้เท่านั้น
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum MovementType {
+  IN 
+  OUT
+}
+
+model User {
+  id             Int             @id @default(autoincrement())
+  name           String
+  email          String          @unique
+  passwordHash   String
+  role           Role            @default(STAFF)
+  createAt       DateTime        @default(now())
+  stockMovements StockMovement[]
+
+  @@map("users")
+}
+
+model Category {
+  id           Int       @id @default(autoincrement())
+  name         String
+  description  String?
+  products     Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id              Int              @id @default(autoincrement())
+  sku             String           @unique
+  name            String 
+  categoryId      Int
+  category        Category         @relation(fields: [categoryId], references: [id])
+  unitPrice       Decimal
+  unit            String
+  currentStock    Int              @default(0)
+  reorderPoint    Int              @default(0)
+  imageUrl        String?
+  description     String?
+  isActive        Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  stockMovements  StockMovement[]
+
+  @@map("products")
+}
+
+model StockMovement {
+  id         Int           @id @default(autoincrement())
+  productId  Int
+  product    Product       @relation(fields: [productId], references: [id])
+  userId     Int
+  user       User          @relation(fields: [userId], references: [id])
+  type       MovementType
+  quantity   Int
+  reason     String?
+  note       String?
+  createAt   DateTime      @default(now())
+
+  @@map("stock_movements")
+}
