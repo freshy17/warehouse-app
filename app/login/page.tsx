@@ -60,7 +60,7 @@ export default function LoginPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        style={{width: '100%', padding: '8px', marginTop: '4px'}} 
+                        style={{width: '100%', padding: '8px', marginTop: '4px', border: '1px solid #ededed', borderRadius: '4px'}} 
                     />
                 </div>
 
@@ -71,7 +71,7 @@ export default function LoginPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                        style={{width: '100%', padding: '8px', marginTop: '4px'}} 
+                        style={{width: '100%', padding: '8px', marginTop: '4px', border: '1px solid #ededed', borderRadius: '4px'}} 
                     />
                 </div>
 
